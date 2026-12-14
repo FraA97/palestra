@@ -1,0 +1,17 @@
+{
+  "name": "palestra-frontend",
+  "version": "1.0.0",
+  "description": "GymSheet PWA Frontend",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "dev": "npx serve . -p 3000"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "happy-dom": "^15.0.0"
+  }
+}
