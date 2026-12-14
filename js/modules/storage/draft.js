@@ -69,7 +69,11 @@ export function normalizeLoadedDraft(draft) {
       sections: [],
       sectionCounter: 0,
       exerciseCounter: 0,
-      progLabels: ['A']
+      progLabels: ['A'],
+      title: '',
+      weeks: '',
+      _source: 'deterministic',
+      _schemaVersion: '1.0'
     };
   }
 
@@ -88,11 +92,15 @@ export function normalizeLoadedDraft(draft) {
 
   return {
     sections: normalizedSections,
-    sectionCounter: Number(draft.sectionCounter) || Math.max(0, ...normalizedSections.map(s => s.id)),
-    exerciseCounter: Number(draft.exerciseCounter) || Math.max(0, ...normalizedSections.flatMap(s => s.exercises.map(e => e.id))),
+    sectionCounter: Number(draft.sectionCounter) || Number(draft._sc) || Math.max(0, ...normalizedSections.map(s => s.id)),
+    exerciseCounter: Number(draft.exerciseCounter) || Number(draft._ec) || Math.max(0, ...normalizedSections.flatMap(s => s.exercises.map(e => e.id))),
     progLabels: Array.isArray(draft.progLabels) && draft.progLabels.length > 0
       ? draft.progLabels.map(l => String(l || 'A'))
-      : ['A']
+      : ['A'],
+    title: String(draft.title || '').replace(/\.[^.]+$/, ''),
+    weeks: String(draft.weeks || ''),
+    _source: String(draft._source || 'deterministic'),
+    _schemaVersion: String(draft._schemaVersion || '1.0')
   };
 }
 

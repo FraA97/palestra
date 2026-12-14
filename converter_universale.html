@@ -27,7 +27,7 @@
 <div id="loading" class="loading-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loading-title"><div class="loading-box"><div class="spinner" aria-hidden="true"></div><h2 id="loading-title">Stiamo preparando la tua scheda</h2><div id="loading-message" class="loading-message" aria-live="polite">Caricamento sicuro del documento…</div><div class="progress-track"><div class="progress-bar"></div></div><div class="loading-foot">Non chiudere questa pagina durante l’elaborazione.</div></div></div>
 <script>
 const API_BASE='https://gymsheet-worker.francescoartibani.workers.dev';
-const EDITOR_DRAFT_KEY='editor_scheda_draft',AI_REPORT_KEY='editor_scheda_ai_report',CLIENT_KEY='gymsheet_ai_client',USAGE_KEY='gymsheet_ai_usage';
+const EDITOR_DRAFT_KEY='palestra_draft',AI_REPORT_KEY='editor_scheda_ai_report',CLIENT_KEY='gymsheet_ai_client',USAGE_KEY='gymsheet_ai_usage';
 let selectedFile=null,loadingTimer=null;
 const $=s=>document.querySelector(s),file=$('#file'),drop=$('#drop'),status=$('#status');
 function clientId(){let id=localStorage.getItem(CLIENT_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():'c-'+Date.now()+'-'+Math.random().toString(36).slice(2);localStorage.setItem(CLIENT_KEY,id)}return id}

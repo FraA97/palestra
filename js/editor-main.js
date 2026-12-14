@@ -8,7 +8,7 @@
 import { getState, setState, resetData, getSections, getProgLabels } from './modules/data/model.js';
 
 // Utils
-import { autosaveDraft, loadDraft, hasDraft, clearDraft, getDraftMetadata } from './modules/storage/draft.js';
+import { autosaveDraft, loadDraft, normalizeLoadedDraft, hasDraft, clearDraft, getDraftMetadata } from './modules/storage/draft.js';
 import { handleExcelImport } from './modules/storage/import.js';
 import { downloadHtml as downloadHtmlExport } from './modules/generator/output.js';
 
@@ -254,13 +254,20 @@ async function initializeEditor() {
       const draft = JSON.parse(raw);
       document.getElementById('meta-title').value = draft.title || '';
       document.getElementById('meta-weeks').value = draft.weeks || '';
-      // normalizeLoadedDraft is in draft.js
-      setState({
-        sections: draft.sections || [],
-        sectionCounter: draft.sectionCounter || 0,
-        exerciseCounter: draft.exerciseCounter || 0,
-        progLabels: draft.progLabels || ['A']
-      });
+      // Normalizza via helper (gestisce anche _sc/_ec dei converter)
+      if (typeof normalizeLoadedDraft === 'function') {
+        const normalized = normalizeLoadedDraft(draft);
+        document.getElementById('meta-title').value = normalized.title || '';
+        document.getElementById('meta-weeks').value = normalized.weeks || '';
+        setState(normalized);
+      } else {
+        setState({
+          sections: draft.sections || [],
+          sectionCounter: draft.sectionCounter || draft._sc || 0,
+          exerciseCounter: draft.exerciseCounter || draft._ec || 0,
+          progLabels: draft.progLabels || ['A']
+        });
+      }
     }
   } catch (error) {
     console.error('Errore caricamento bozza', error);
